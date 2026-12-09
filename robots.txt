@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omitekglobalsolutions.com/sitemap.xml
