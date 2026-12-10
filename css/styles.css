@@ -270,9 +270,9 @@ p { margin: 0; }
 }
 .tabs button:hover { color: var(--accent); }
 .tabs button[aria-selected="true"] { background: var(--accent); color: white; }
-.tabs button:focus-visible, .practice-panel:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.tabs button:focus-visible, .tab-panel:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .panel-note { color: var(--muted); font-size: 0.9rem; max-width: 46rem; }
-.practice-panel[hidden] { display: none; }
+.tab-panel[hidden] { display: none; }
 .svc { display: flex; flex-direction: column; border-top: 3px solid var(--accent); }
 .svc:nth-child(3n + 2) { border-top-color: var(--accent-2); }
 .svc:nth-child(3n) { border-top-color: #10233f; }

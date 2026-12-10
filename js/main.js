@@ -64,31 +64,33 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
 show(0);
 
-const practiceTabs = Array.from(document.querySelectorAll("#practice-tabs [role='tab']"));
-const practiceNote = document.getElementById("practice-note");
+document.querySelectorAll(".tabs[role='tablist']").forEach((list) => {
+  const tabs = Array.from(list.querySelectorAll("[role='tab']"));
+  const note = document.getElementById(list.dataset.note);
 
-function selectPractice(tab) {
-  practiceTabs.forEach((other) => {
-    const on = other === tab;
-    other.setAttribute("aria-selected", on ? "true" : "false");
-    other.tabIndex = on ? 0 : -1;
-    const panel = document.getElementById(other.getAttribute("aria-controls"));
-    panel.hidden = !on;
-    if (on) panel.scrollLeft = 0;
-  });
-  practiceNote.textContent = tab.dataset.note;
-}
+  function select(tab) {
+    tabs.forEach((other) => {
+      const on = other === tab;
+      other.setAttribute("aria-selected", on ? "true" : "false");
+      other.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(other.getAttribute("aria-controls"));
+      panel.hidden = !on;
+      if (on) panel.scrollLeft = 0;
+    });
+    if (note) note.textContent = tab.dataset.note;
+  }
 
-practiceTabs.forEach((tab, i) => {
-  tab.addEventListener("click", () => selectPractice(tab));
-  tab.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-    event.stopPropagation();
-    event.preventDefault();
-    const step = event.key === "ArrowRight" ? 1 : -1;
-    const next = practiceTabs[(i + step + practiceTabs.length) % practiceTabs.length];
-    selectPractice(next);
-    next.focus();
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.stopPropagation();
+      event.preventDefault();
+      const step = event.key === "ArrowRight" ? 1 : -1;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
   });
 });
 
