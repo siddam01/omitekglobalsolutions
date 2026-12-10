@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OmiTek Global Solutions | AI, Cloud, Cybersecurity &amp; IT Consulting in Bengaluru</title>
   <meta name="description" content="OmiTek Global Solutions, Bengaluru: agentic AI and automation, Azure cloud architecture, cybersecurity, DevOps, and RentFlow rent-management software for property owners in India.">
-  <meta name="keywords" content="OmiTek Global Solutions, OmiTek, IT company Bengaluru, IT consulting Bangalore, AI automation, agentic AI, Azure cloud architect, cloud migration, cybersecurity, DevOps, Kubernetes, FinOps, rent management software India, RentFlow, real estate software, Mahadevapura">
+  <meta name="keywords" content="OmiTek Global Solutions, OmiTek, IT company Bengaluru, IT consulting Bangalore, AI automation, agentic AI, Azure cloud architect, cloud migration, IaaS PaaS SaaS, serverless Azure Functions, AKS, Azure Virtual Desktop, disaster recovery, hybrid cloud, multi-cloud, generative AI, cybersecurity, DevOps, Kubernetes, FinOps, rent management software India, RentFlow, real estate software, Mahadevapura">
   <meta name="author" content="OmiTek Global Solutions">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://omitekglobalsolutions.com/">
@@ -49,7 +49,7 @@
         "founder": { "@type": "Person", "name": "Manisekhar Siddani", "jobTitle": "Founder", "sameAs": "https://www.instagram.com/manisekharsiddani/" },
         "address": { "@type": "PostalAddress", "addressLocality": "Mahadevapura, Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN" },
         "areaServed": { "@type": "Country", "name": "India" },
-        "knowsAbout": ["Agentic AI", "AI automation", "Microsoft Azure", "Cloud migration", "Cybersecurity", "DevOps", "Kubernetes", "OpenShift", "FinOps", "Rent management software"],
+        "knowsAbout": ["Agentic AI", "AI automation", "Generative AI", "Microsoft Azure", "Cloud migration", "IaaS", "PaaS", "SaaS", "Serverless computing", "Azure Kubernetes Service", "Azure Virtual Desktop", "Disaster recovery", "Hybrid cloud", "Multi-cloud", "Infrastructure as code", "Platform engineering", "Cybersecurity", "Zero trust", "Post-quantum cryptography", "DevOps", "Kubernetes", "OpenShift", "FinOps", "Rent management software"],
         "sameAs": ["https://www.youtube.com/@OmitekGlobalSolutions", "https://www.facebook.com/profile.php?id=61590826643515", "https://www.instagram.com/manisekharsiddani/"],
         "makesOffer": [
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Agentic AI and automation" } },
@@ -57,6 +57,10 @@
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cybersecurity and digital trust" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DevOps, GitOps, and Kubernetes" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "FinOps and cloud cost optimization" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hybrid and multi-cloud architecture" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Backup and disaster recovery on Azure" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Generative AI and RAG copilots" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Infrastructure as code and platform engineering" } },
           { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "RentFlow", "applicationCategory": "BusinessApplication", "operatingSystem": "Android", "sameAs": "https://www.facebook.com/profile.php?id=61590846863888" } }
         ]
       },
@@ -155,7 +159,15 @@
         <h2>Protect the core. Pivot to the next play.</h2>
         <p class="lede">India’s technology services are moving from effort to outcomes, and from one-off builds to productized platforms. OmiTek supports both: the trusted core, and the frontier the market is opening.</p>
       </div>
-      <div class="cards card-row" id="practice-row">
+      <div class="tabs" role="tablist" aria-label="Practice areas" id="practice-tabs">
+        <button type="button" role="tab" id="tab-core" aria-controls="panel-core" aria-selected="true" data-note="Core delivery and frontier work — the services clients ask for first.">Practices</button>
+        <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1" data-note="Service models describe who runs what. The further right you go, the more Azure manages and the less your team patches.">Service models</button>
+        <button type="button" role="tab" id="tab-deploy" aria-controls="panel-deploy" aria-selected="false" tabindex="-1" data-note="Deployment models describe where workloads run. They are often confused with service models — any service model can sit in any of these.">Deployment models</button>
+        <button type="button" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1" data-note="Short, fixed-scope proofs of value, then automation that keeps running after the handover.">Lab &amp; automation</button>
+      </div>
+      <p class="panel-note" id="practice-note" aria-live="polite">Core delivery and frontier work — the services clients ask for first.</p>
+
+      <div class="cards card-row practice-panel" id="panel-core" role="tabpanel" aria-labelledby="tab-core" tabindex="0">
         <article>
           <p class="tag">Frontier</p>
           <h3>Agentic AI</h3>
@@ -189,7 +201,7 @@
         <article>
           <p class="tag">Core</p>
           <h3>Kubernetes, OpenShift, OpenStack</h3>
-          <p>Clusters, namespaces, ingress and certificates, quotas, and virtual machines — the operational depth the CV already describes.</p>
+          <p>Clusters, namespaces, ingress and certificates, quotas, and virtual machines — operational depth from years of running them in production.</p>
         </article>
         <article>
           <p class="tag">Core</p>
@@ -200,6 +212,172 @@
           <p class="tag">Frontier</p>
           <h3>Vertical SaaS · India for India</h3>
           <p>Productized software for a local context first. RentFlow for buildings, dues, UPI, and pay links is the first industry line — not the only one.</p>
+        </article>
+        <article>
+          <p class="tag">Frontier</p>
+          <h3>Data and AI governance</h3>
+          <p>Responsible-AI guardrails, data classification, and India data residency on Azure India regions — groundwork for the Digital Personal Data Protection Act. Readiness support, not legal advice.</p>
+        </article>
+      </div>
+
+      <div class="cards card-row practice-panel" id="panel-models" role="tabpanel" aria-labelledby="tab-models" tabindex="0" hidden>
+        <article class="svc">
+          <p class="tag">IaaS · Infrastructure</p>
+          <h3>Infrastructure as a Service</h3>
+          <p>Rent compute, storage, and networking on demand instead of buying hardware. The most control, and the most to operate.</p>
+          <p class="split"><span><b>You run:</b> OS, runtime, apps, data</span><span><b>Azure runs:</b> hardware, network, virtualization</span></p>
+          <ul class="chip-row"><li>Virtual Machines</li><li>VM Scale Sets</li><li>Managed Disks</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">PaaS · Platform</p>
+          <h3>Platform as a Service</h3>
+          <p>Deploy code to a managed platform. Patching, scaling, and the runtime are handled, so teams ship features instead of servers.</p>
+          <p class="split"><span><b>You run:</b> apps and data</span><span><b>Azure runs:</b> OS, runtime, scaling, patching</span></p>
+          <ul class="chip-row"><li>App Service</li><li>Azure SQL</li><li>API Management</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">SaaS · Software</p>
+          <h3>Software as a Service</h3>
+          <p>Finished software used through a browser or app, on subscription. Nothing to install; you configure, secure, and adopt it.</p>
+          <p class="split"><span><b>You run:</b> users, data, configuration</span><span><b>Provider runs:</b> everything else</span></p>
+          <ul class="chip-row"><li>Microsoft 365</li><li>Dynamics 365</li><li>RentFlow</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">FaaS · Serverless</p>
+          <h3>Function as a Service</h3>
+          <p>Small, event-driven pieces of code with no servers or runtimes to manage. Pay only when the code runs — ideal for triggers, schedules, and integrations.</p>
+          <ul class="chip-row"><li>Azure Functions</li><li>Logic Apps</li><li>Event Grid</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">CaaS · Containers</p>
+          <h3>Containers as a Service</h3>
+          <p>Package apps into containers; the platform handles orchestration, scaling, and cluster management. Portable from laptop to production.</p>
+          <ul class="chip-row"><li>AKS</li><li>Container Apps</li><li>Container Registry</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">DaaS · Desktops</p>
+          <h3>Desktop as a Service</h3>
+          <p>Secure virtual desktops streamed from the cloud to any device. Data stays in the data centre, not on a lost laptop.</p>
+          <ul class="chip-row"><li>Azure Virtual Desktop</li><li>Windows 365</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">BaaS · DBaaS</p>
+          <h3>Backend and Database as a Service</h3>
+          <p>Managed APIs, authentication, storage, and databases where patching, backups, and scaling are handled for you.</p>
+          <ul class="chip-row"><li>Azure SQL Database</li><li>Cosmos DB</li><li>PostgreSQL</li><li>Entra External ID</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">STaaS · NaaS</p>
+          <h3>Storage and Network as a Service</h3>
+          <p>On-demand storage tiers and software-defined networking, consumed as services and governed as code.</p>
+          <ul class="chip-row"><li>Blob Storage</li><li>Azure Files</li><li>Virtual Network</li><li>Virtual WAN</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">DRaaS · Backup</p>
+          <h3>Disaster Recovery and Backup as a Service</h3>
+          <p>Cloud-hosted replication, failover, and backup that protect workloads — with recovery drills, not just a policy on paper.</p>
+          <ul class="chip-row"><li>Site Recovery</li><li>Azure Backup</li><li>Immutable vaults</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">AIaaS · Intelligence</p>
+          <h3>AI as a Service</h3>
+          <p>Pre-built models, APIs, and managed generative-AI platforms — language, vision, speech, search, and agents — without training from scratch.</p>
+          <ul class="chip-row"><li>Azure OpenAI</li><li>Azure AI services</li><li>AI Search</li></ul>
+        </article>
+        <article class="svc svc-cta">
+          <p class="tag">Choose well</p>
+          <h3>Which model fits?</h3>
+          <p>Most estates mix three or four models. OmiTek maps each workload to the right one, with cost, security, and the team that will run it in view.</p>
+          <a class="btn btn-primary" href="#contact" data-need="Cloud, Azure, or DevOps">Ask for a model review</a>
+        </article>
+      </div>
+
+      <div class="cards card-row practice-panel" id="panel-deploy" role="tabpanel" aria-labelledby="tab-deploy" tabindex="0" hidden>
+        <article class="svc">
+          <p class="tag">Public cloud</p>
+          <h3>Public</h3>
+          <p>Resources owned and operated by a provider such as Azure and delivered over the internet. Fastest to start, elastic, and pay as you go.</p>
+          <ul class="chip-row"><li>Azure regions</li><li>Landing zones</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Private cloud</p>
+          <h3>Private</h3>
+          <p>Cloud resources used by one organization only — on premises or on dedicated hardware — for strict control, latency, or compliance needs.</p>
+          <ul class="chip-row"><li>Azure Local</li><li>OpenStack</li><li>OpenShift</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Hybrid cloud</p>
+          <h3>Hybrid</h3>
+          <p>Public cloud and on-premises infrastructure working as one, so data and apps share resources with a single view of security and policy.</p>
+          <ul class="chip-row"><li>Azure Arc</li><li>ExpressRoute</li><li>VPN Gateway</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Multi-cloud</p>
+          <h3>Multi-cloud</h3>
+          <p>Services from two or more providers — Azure alongside AWS or Google Cloud — managed with common identity, policy, and infrastructure as code.</p>
+          <ul class="chip-row"><li>Terraform</li><li>Azure Arc</li><li>Entra ID</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Sovereign · India</p>
+          <h3>Sovereign and regulated</h3>
+          <p>Data kept in-country with residency, key ownership, and audit trails for regulated sectors — a growing requirement under India’s data-protection rules.</p>
+          <ul class="chip-row"><li>Azure India regions</li><li>Key Vault HSM</li><li>Purview</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Edge</p>
+          <h3>Edge and distributed</h3>
+          <p>Compute close to shops, sites, and devices for low latency or patchy connectivity, still managed from the cloud.</p>
+          <ul class="chip-row"><li>Azure IoT</li><li>AKS on Azure Local</li></ul>
+        </article>
+      </div>
+
+      <div class="cards card-row practice-panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" tabindex="0" hidden>
+        <article class="svc">
+          <p class="tag">Innovation lab</p>
+          <h3>Proof of value sprints</h3>
+          <p>A short, fixed-scope sprint that answers one business question with a working prototype, a cost estimate, and a go or no-go — before a big budget is committed.</p>
+        </article>
+        <article class="svc">
+          <p class="tag">Generative AI</p>
+          <h3>GenAI and RAG copilots</h3>
+          <p>Assistants grounded in your own documents and data, with citations, access control, and evaluation — so answers can be trusted and audited.</p>
+          <ul class="chip-row"><li>Azure OpenAI</li><li>AI Search</li><li>Evaluations</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Agentic automation</p>
+          <h3>Agents in real workflows</h3>
+          <p>Agents that read, decide, and act across tools, with a human approval step wherever money, customers, or compliance are involved.</p>
+          <ul class="chip-row"><li>Logic Apps</li><li>Power Automate</li><li>Functions</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Infrastructure as code</p>
+          <h3>Repeatable environments</h3>
+          <p>Every network, cluster, and policy defined in code, reviewed in pull requests, and promoted through pipelines — no hand-built servers.</p>
+          <ul class="chip-row"><li>Terraform</li><li>Bicep</li><li>GitHub Actions</li><li>Azure DevOps</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Platform engineering</p>
+          <h3>Internal developer platforms</h3>
+          <p>Golden paths and self-service templates so product teams get a secure, observable environment in minutes instead of raising tickets.</p>
+          <ul class="chip-row"><li>AKS</li><li>GitOps</li><li>Templates</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">AIOps</p>
+          <h3>Observability and self-healing</h3>
+          <p>Metrics, logs, and traces in one place, with alerts that open the runbook — and, where safe, run it automatically.</p>
+          <ul class="chip-row"><li>Azure Monitor</li><li>Prometheus</li><li>Grafana</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Zero trust</p>
+          <h3>Policy and security as code</h3>
+          <p>Guardrails that block risky changes before they ship: identity-first access, encryption by default, and continuous posture checks.</p>
+          <ul class="chip-row"><li>Azure Policy</li><li>Defender for Cloud</li><li>Entra ID</li><li>Sentinel</li></ul>
+        </article>
+        <article class="svc">
+          <p class="tag">Quantum-safe</p>
+          <h3>Post-quantum readiness</h3>
+          <p>An inventory of where encryption lives, crypto-agility in new builds, and a migration path aligned to the NIST post-quantum standards.</p>
+          <ul class="chip-row"><li>Crypto inventory</li><li>Key rotation</li><li>Roadmap</li></ul>
         </article>
       </div>
     </section>
