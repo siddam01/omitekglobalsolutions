@@ -292,6 +292,7 @@ p { margin: 0; }
     var(--card);
 }
 .svc-cta .btn { align-self: flex-start; margin-top: 0.7rem; color: white; }
+.svc-cta .btn + a { margin-top: 0.55rem; font-size: 0.9rem; }
 .cards-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.7rem; }
 .video-row {
   display: grid;
@@ -394,7 +395,16 @@ input, select, textarea {
 textarea { resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .form-note { color: var(--muted); font-size: 0.85rem; }
+.form-note a { color: var(--accent); }
 .form-error { color: #9a3412; }
+.form-ok { color: #166534; font-weight: 600; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+.contact-form label[hidden] { display: none; }
+.consent { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8rem; }
+.consent input { width: auto; margin-top: 0.15rem; flex: none; }
+.consent a { color: var(--accent); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-form button[disabled] { opacity: 0.6; cursor: progress; }
 
 .site-footer {
   height: var(--footer);
@@ -418,7 +428,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); bo
 .footer-links a { color: var(--ink); text-decoration: none; }
 
 @media (max-width: 900px) {
-  .contact.is-active, .profile, .about, .cards-3, .facts, .company-head { grid-template-columns: 1fr; }
+  .contact.is-active, .profile, .about, .cards-3, .facts, .company-head, .form-row { grid-template-columns: 1fr; }
   .company-logo { height: 58px; }
   .reg-strip { grid-template-columns: 1fr 1fr; }
   .brand-logo { height: 40px; }

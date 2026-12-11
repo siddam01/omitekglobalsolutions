@@ -88,7 +88,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261211">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -152,6 +152,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#company">Company profile</a>
             <a class="btn btn-ghost" href="#practices">See the practices</a>
+            <a class="btn btn-ghost" href="#contact" data-need="Book a RentFlow demo">Book a demo</a>
           </div>
         </div>
         <ul class="facts" aria-label="Company facts">
@@ -413,7 +414,7 @@
           <p class="tag">In pilot · vertical SaaS</p>
           <h3>RentFlow</h3>
           <p>Buildings, tenants, and rent due. Direct UPI confirmed by the owner, or a Razorpay pay link to the owner bank. No subscription fee in this pilot. A record, not a bank or wallet. Built for India’s domestic demand first.</p>
-          <p><a href="https://api.merarent.site/">Open the product</a> · <a href="https://www.facebook.com/profile.php?id=61590846863888" target="_blank" rel="noopener">Follow on Facebook</a></p>
+          <p><a href="#contact" data-need="Book a RentFlow demo"><b>Book a demo</b></a> · <a href="https://api.merarent.site/">Open the product</a> · <a href="https://www.facebook.com/profile.php?id=61590846863888" target="_blank" rel="noopener">Follow on Facebook</a></p>
         </article>
         <article class="accent-orange">
           <p class="tag">In build · productized service</p>
@@ -565,7 +566,8 @@
           <p class="tag">How agents ship</p>
           <h3>Pilot, measure, then scale</h3>
           <p>Every agent starts as a pilot on one workflow, with guardrails, evaluations, and a human-approve step. See the agents OmiTek is building for RentFlow.</p>
-          <a class="btn btn-primary" href="#agents">See agents in build</a>
+          <a class="btn btn-primary" href="#contact" data-need="Book a product or agent demo">Book an agent demo</a>
+          <a href="#agents">See the agents in build</a>
         </article>
       </div>
 
@@ -820,8 +822,9 @@
         <article class="svc svc-cta">
           <p class="tag">Start here</p>
           <h3>Own a building or a flat?</h3>
-          <p>Join the RentFlow pilot or ask for property care. Start with one building.</p>
-          <a class="btn btn-primary" href="#contact" data-need="RentFlow pilot — I am an owner">Talk about property care</a>
+          <p>See RentFlow on a live walkthrough, join the pilot, or ask for property care. Start with one building.</p>
+          <a class="btn btn-primary" href="#contact" data-need="Book a RentFlow demo">Book a RentFlow demo</a>
+          <a href="#contact" data-need="RentFlow pilot — I am an owner">Talk about property care</a>
         </article>
       </div>
       <p class="fine-print">OmiTek provides advisory and coordination. Legal opinions are given by qualified advocates, and tax advice by chartered accountants. Loans are sanctioned only by banks and housing-finance companies. Brokerage on RERA-registered projects is offered only where K-RERA agent registration rules are met.</p>
@@ -1051,8 +1054,8 @@
     <section class="slide section contact" id="contact">
       <div>
         <p class="kicker">Contact</p>
-        <h2>Send the work, the class, or the building.</h2>
-        <p class="lede">Whether it is agentic AI, a cloud release, cybersecurity, a vertical product, or a talk — start with a short note. Or follow along on any channel below.</p>
+        <h2>Book a demo, or send the work.</h2>
+        <p class="lede">See RentFlow or an AI agent working on your own example, or start with a short note about agentic AI, cloud, security, property, or a talk. Every reply comes from a person.</p>
         <ul class="channels">
           <li><a href="https://www.youtube.com/@OmitekGlobalSolutions" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://www.facebook.com/profile.php?id=61590826643515" target="_blank" rel="noopener">Facebook</a></li>
@@ -1061,31 +1064,50 @@
         </ul>
       </div>
       <form id="contact-form" class="contact-form" novalidate>
-        <label>Name<input name="name" type="text" autocomplete="name" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <div class="form-row">
+          <label>Name *<input name="name" type="text" autocomplete="name" required></label>
+          <label>Email *<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="form-row">
+          <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91"></label>
+          <label>Company, building, or city<input name="organisation" type="text" autocomplete="organization"></label>
+        </div>
         <label>About
           <select name="need">
-            <option>Company or practice enquiry</option>
-            <option>Agentic AI or automation</option>
-            <option>An agent or tool to build</option>
-            <option>Cloud, Azure, or DevOps</option>
-            <option>Cybersecurity or digital trust</option>
-            <option>Managed support or operations</option>
-            <option>Legacy or web app modernization</option>
-            <option>Quantum-safe or quantum workshop</option>
-            <option>Buying or selling property</option>
-            <option>Home loan guidance</option>
-            <option>Construction consulting</option>
-            <option>Property documents or NRI support</option>
-            <option>RentFlow pilot — I am an owner</option>
-            <option>A vertical product to build</option>
-            <option>A talk or a student group</option>
-            <option>Feedback on the work</option>
+            <optgroup label="Demos">
+              <option>Book a RentFlow demo</option>
+              <option>Book a product or agent demo</option>
+            </optgroup>
+            <optgroup label="Technology">
+              <option selected>Company or practice enquiry</option>
+              <option>Agentic AI or automation</option>
+              <option>An agent or tool to build</option>
+              <option>Cloud, Azure, or DevOps</option>
+              <option>Cybersecurity or digital trust</option>
+              <option>Managed support or operations</option>
+              <option>Legacy or web app modernization</option>
+              <option>Quantum-safe or quantum workshop</option>
+              <option>A vertical product to build</option>
+            </optgroup>
+            <optgroup label="Real estate">
+              <option>Buying or selling property</option>
+              <option>Home loan guidance</option>
+              <option>Construction consulting</option>
+              <option>Property documents or NRI support</option>
+              <option>RentFlow pilot — I am an owner</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option>A talk or a student group</option>
+              <option>Feedback on the work</option>
+            </optgroup>
           </select>
         </label>
+        <label id="slot-field" hidden>Preferred demo day and time<input name="slot" type="text" placeholder="e.g. Saturday 11 am, or weekday evenings"></label>
         <label>Message<textarea name="message" rows="3" required placeholder="What outcome do you need, or which class and date."></textarea></label>
-        <button class="btn btn-primary" type="submit">Email OmiTek</button>
-        <p class="form-note" id="form-note" role="status">Opens your mail app to omitekglobalsolutions@gmail.com.</p>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="consent" required> <span>I agree that OmiTek may contact me about this request. Details are used only to reply and are never sold. <a href="privacy.html">Privacy notice</a></span></label>
+        <button class="btn btn-primary" type="submit" id="form-submit">Send to OmiTek</button>
+        <p class="form-note" id="form-note" role="status">Sent securely to the OmiTek inbox. Prefer email? Write to <a href="mailto:omitekglobalsolutions@gmail.com">omitekglobalsolutions@gmail.com</a>.</p>
       </form>
     </section>
   </main>
@@ -1094,12 +1116,12 @@
     <button type="button" class="slide-btn" id="slide-prev" aria-label="Previous slide">Prev</button>
     <div class="dots" id="slide-dots" role="tablist" aria-label="Slides"></div>
     <p class="footer-links">
-      <a href="https://api.merarent.site/privacy">Privacy</a>
-      <a href="https://api.merarent.site/terms">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://api.merarent.site/terms">RentFlow terms</a>
       <a href="mailto:omitekglobalsolutions@gmail.com">Email</a>
     </p>
     <button type="button" class="slide-btn" id="slide-next" aria-label="Next slide">Next</button>
   </footer>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261211"></script>
 </body>
 </html>

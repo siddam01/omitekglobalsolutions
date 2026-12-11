@@ -57,7 +57,10 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
       show(found);
       const need = link.dataset.need;
       const select = document.querySelector("#contact-form select[name='need']");
-      if (need && select) select.value = need;
+      if (need && select) {
+        select.value = need;
+        select.dispatchEvent(new Event("change"));
+      }
     }
   });
 });
@@ -161,31 +164,99 @@ window.addEventListener("resize", sizeHero);
 
 const form = document.getElementById("contact-form");
 const note = document.getElementById("form-note");
+const submit = document.getElementById("form-submit");
+const needSelect = form.querySelector("select[name='need']");
+const slotField = document.getElementById("slot-field");
+const messageBox = form.querySelector("textarea[name='message']");
+const inbox = "omitekglobalsolutions@gmail.com";
 
-form.addEventListener("submit", (event) => {
+function isDemo() {
+  return needSelect.value.startsWith("Book a");
+}
+
+function syncDemo() {
+  const demo = isDemo();
+  slotField.hidden = !demo;
+  messageBox.required = !demo;
+  messageBox.placeholder = demo
+    ? "Optional: how many buildings or users, or what you want to see."
+    : "What outcome do you need, or which class and date.";
+}
+
+needSelect.addEventListener("change", syncDemo);
+syncDemo();
+
+function setNote(text, kind) {
+  note.classList.remove("form-error", "form-ok");
+  if (kind) note.classList.add(kind);
+  note.textContent = text;
+}
+
+function mailFallback(fields) {
+  const body = Object.entries(fields).map(([key, value]) => `${key}: ${value}`).join("\n");
+  const href = `mailto:${inbox}?subject=${encodeURIComponent("Website enquiry — " + fields.Need)}&body=${encodeURIComponent(body)}`;
+  setNote("Could not send from the page, so your mail app is opening with the details filled in.", "form-error");
+  window.location.href = href;
+}
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(form);
-  const name = String(data.get("name") || "").trim();
-  const email = String(data.get("email") || "").trim();
-  const need = String(data.get("need") || "").trim();
-  const message = String(data.get("message") || "").trim();
+  const value = (key) => String(data.get(key) || "").trim();
+  const name = value("name");
+  const email = value("email");
+  const need = value("need");
+  const message = value("message");
 
-  if (!name || !email || !message || !email.includes("@")) {
-    note.textContent = "Add your name, a valid email, and a short message.";
-    note.classList.add("form-error");
+  if (value("_honey")) return;
+  if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+    setNote("Add your name and a valid email.", "form-error");
+    return;
+  }
+  if (!isDemo() && !message) {
+    setNote("Add a short message so the reply can be useful.", "form-error");
+    return;
+  }
+  if (!data.get("consent")) {
+    setNote("Tick the consent box so OmiTek can reply to you.", "form-error");
     return;
   }
 
-  const body = [
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Need: ${need}`,
-    "",
-    message
-  ].join("\n");
+  const fields = {
+    Name: name,
+    Email: email,
+    Phone: value("phone") || "—",
+    Organisation: value("organisation") || "—",
+    Need: need,
+    "Preferred time": isDemo() ? value("slot") || "Any" : "—",
+    Message: message || "—",
+    Page: window.location.href
+  };
 
-  const href = `mailto:omitekglobalsolutions@gmail.com?subject=${encodeURIComponent("Project enquiry — " + need)}&body=${encodeURIComponent(body)}`;
-  note.classList.remove("form-error");
-  note.textContent = "Opening your mail app…";
-  window.location.href = href;
+  submit.disabled = true;
+  setNote("Sending…");
+  try {
+    const response = await fetch(`https://formsubmit.co/ajax/${inbox}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        ...fields,
+        _subject: `OmiTek website — ${need} — ${name}`,
+        _replyto: email,
+        _template: "table",
+        _captcha: "false"
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "send failed");
+    form.reset();
+    syncDemo();
+    setNote(need.startsWith("Book a")
+      ? `Thanks, ${name}. Your demo request is in — OmiTek will reply by email to confirm a time.`
+      : `Thanks, ${name}. Your message is in — OmiTek will reply by email.`, "form-ok");
+  } catch (error) {
+    mailFallback(fields);
+  } finally {
+    submit.disabled = false;
+  }
 });
