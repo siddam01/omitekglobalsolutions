@@ -378,12 +378,41 @@ p { margin: 0; }
 .cv-list { margin: 0.6rem 0 0; padding-left: 1.1rem; color: var(--muted); }
 .cv-list li { margin: 0 0 0.3rem; }
 .about .btn { margin-top: 0.7rem; }
+.about .reach { margin-top: 0.85rem; }
 
 .contact.is-active { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 1rem; align-content: center; }
-.channels { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+.reach-label {
+  margin: 0.85rem 0 0.35rem; color: var(--muted); font-size: 0.75rem;
+  font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.reach {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+.reach-link {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  text-decoration: none; color: var(--ink); background: white;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.42rem 0.85rem 0.42rem 0.55rem; font-size: 0.88rem; font-weight: 600;
+}
+.reach-link svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.reach-link:hover { border-color: var(--accent); color: var(--accent); }
+.reach-link[href*="linkedin"]:hover { border-color: #0a66c2; color: #0a66c2; }
+.reach-link[href*="wa.me"]:hover,
+.reach-link[href*="whatsapp"]:hover { border-color: #128c7e; color: #128c7e; }
+.qr-card {
+  margin: 0.75rem 0 0; display: flex; align-items: center; gap: 0.65rem;
+  color: var(--muted); font-size: 0.8rem;
+}
+.qr-card img {
+  width: 72px; height: 72px; border-radius: 10px; background: white;
+  border: 1px solid var(--line); padding: 4px;
+}
+.qr-card figcaption { max-width: 8rem; line-height: 1.35; }
+.channels { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .channels a {
   text-decoration: none; border: 1px solid var(--line); border-radius: 999px;
-  padding: 0.4rem 0.75rem; color: var(--muted); background: white;
+  padding: 0.35rem 0.7rem; color: var(--muted); background: white; font-size: 0.85rem;
 }
 .channels a:hover { color: var(--accent); border-color: var(--accent); }
 .contact-form { display: grid; gap: 0.55rem; }
